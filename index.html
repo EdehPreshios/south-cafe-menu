@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOUTH Specialty Coffee — Register Display</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf6f0;
+      --surface: #ffffff;
+      --ink: #1f1610;
+      --muted: #6b5b4f;
+      --border: rgba(31, 22, 16, 0.1);
+      --accent: #ea580c;
+      --tint: #fff7ed;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background-image:
+        radial-gradient(circle at 92% 8%, var(--tint), transparent 45%),
+        radial-gradient(circle at 8% 92%, rgba(234, 88, 12, 0.06), transparent 40%);
+    }
+    .ar { font-family: 'Cairo', sans-serif; direction: rtl; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 32px;
+      background: rgba(255, 255, 255, 0.92);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.08em; cursor: pointer; user-select: none; }
+    .brand span { color: var(--accent); }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    main {
+      flex: 1;
+      padding: 22px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .bean-grid {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: 0.95fr 1.2fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .art-box {
+      width: 100%;
+      height: 100%;
+      max-height: 74vh;
+      border-radius: 24px;
+      overflow: hidden;
+      background: var(--tint);
+      border: 2px solid color-mix(in srgb, var(--accent) 25%, transparent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 16px 36px rgba(31, 22, 16, 0.08);
+    }
+    .art-box img { width: 100%; height: 100%; object-fit: cover; }
+    .details { display: flex; flex-direction: column; gap: 14px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      background: var(--accent);
+      color: #fff;
+    }
+    .pill-soft {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      background: var(--tint);
+      color: var(--ink);
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    }
+    .title-block h1 { font-size: 2.2rem; font-weight: 800; line-height: 1.15; }
+    .title-block h2 { font-size: 1.8rem; font-weight: 800; color: var(--accent); }
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent);
+      border-radius: 16px;
+      padding: 14px 18px;
+    }
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .value-en { font-size: 1.15rem; font-weight: 700; }
+    .value-ar { font-size: 1.1rem; font-weight: 700; color: var(--ink); }
+    .cards-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .drink-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 8px 20px rgba(31, 22, 16, 0.04);
+    }
+    .drink-top { display: flex; gap: 14px; align-items: center; margin-bottom: 10px; }
+    .cup-slot { width: 64px; height: 76px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .drink-title { font-size: 1.05rem; font-weight: 800; }
+    .drink-ar { font-size: 0.98rem; font-weight: 700; color: var(--accent); }
+    .price-tag { font-size: 0.95rem; font-weight: 800; color: var(--ink); margin-top: 4px; }
+    .drink-desc { font-size: 0.84rem; color: var(--muted); line-height: 1.35; }
+    .drink-desc-ar { font-size: 0.84rem; color: var(--ink); margin-top: 3px; }
+    .sweets-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .sweet-row {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+    .sweet-photo {
+      width: 96px;
+      height: 96px;
+      border-radius: 14px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #fdf8f3;
+      border: 1.5px dashed rgba(31, 22, 16, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .sweet-photo img { width: 100%; height: 100%; object-fit: cover; border: none; }
+    .addons-grid { width: 100%; display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .addon-box { background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 18px 22px; }
+    .addon-line { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed var(--border); font-weight: 600; font-size: 0.95rem; }
+    .addon-line:last-child { border-bottom: none; }
+    .ig-card {
+      background: #fff;
+      border: 2px solid rgba(225, 29, 72, 0.22);
+      border-radius: 26px;
+      padding: 34px 40px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 32px;
+      align-items: center;
+      max-width: 880px;
+    }
+    .ig-qr { width: 210px; height: 210px; border-radius: 18px; border: 1px solid var(--border); padding: 10px; background: #fff; }
+    .ig-qr img { width: 100%; height: 100%; object-fit: contain; }
+    footer {
+      padding: 10px 32px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.85);
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .dots { display: flex; gap: 7px; }
+    .dot { width: 9px; height: 9px; border-radius: 999px; background: rgba(31, 22, 16, 0.18); }
+    .dot.active { width: 26px; background: var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand" id="logoBtn"><span>SOUTH</span> SPECIALTY COFFEE • AL KHIRAN</div>
+    <div class="tabs" id="tabs"></div>
+  </header>
+
+  <main id="stage"></main>
+
+  <footer>
+    <div class="dots" id="dots"></div>
+    <div>Swipe or tap a tab • اسأل الباريستا عن ترشيح اليوم</div>
+  </footer>
+
+  <script>
+    let beansData = null;
+    let menuData = null;
+    let slides = [];
+    let currentIdx = 0;
+    let timer = null;
+    let pauseUntil = 0;
+    let logoTaps = 0;
+
+    setInterval(() => {
+      const now = new Date();
+      if (now.getHours() === 4 && now.getMinutes() === 0 && now.getSeconds() < 10) {
+        location.reload(true);
+      }
+    }, 8000);
+
+    document.getElementById('logoBtn').addEventListener('click', () => {
+      logoTaps++;
+      setTimeout(() => { logoTaps = 0; }, 900);
+      if (logoTaps >= 3 && !document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      }
+    });
+
+    function renderVesselSVG(item) {
+      if (item.id === 101 || item.cup === 'espresso' || item.cup === 'espresso-ceramic') {
+        return `<svg viewBox="0 0 64 76" width="60" height="72">
+          <ellipse cx="30" cy="64" rx="22" ry="5" fill="#d6ccc2"/>
+          <path d="M14 34 H46 L42 58 C41 62 19 62 18 58 Z" fill="#f5efe6" stroke="#1f1610" stroke-width="2"/>
+          <path d="M46 39 C54 39 54 51 44 51" fill="none" stroke="#1f1610" stroke-width="2"/>
+          <ellipse cx="30" cy="34" rx="16" ry="3.5" fill="#c68a4e"/>
+        </svg>`;
+      }
+      if (item.cat === 'hot' || item.cup === 'south-paper') {
+        return `<svg viewBox="0 0 64 76" width="60" height="72">
+          <path d="M15 20 L49 20 L44 68 L20 68 Z" fill="#ffffff" stroke="#1f1610" stroke-width="2"/>
+          <rect x="13" y="14" width="38" height="6" rx="2" fill="#f3ede4" stroke="#1f1610" stroke-width="2"/>
+          <rect x="17" y="34" width="30" height="18" fill="#faf6f0"/>
+          <text x="32" y="46" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1f1610" letter-spacing="0.8">SOUTH</text>
+        </svg>`;
+      }
+      if (item.id === 308 || item.cup === 'karkadeh-south') {
+        return `<svg viewBox="0 0 64 76" width="60" height="72">
+          <rect x="26" y="8" width="12" height="6" rx="1.5" fill="#1f1610"/>
+          <path d="M26 14 L38 14 L44 26 L44 68 C44 70 20 70 20 68 L20 26 Z" fill="#9f1239" stroke="#1f1610" stroke-width="2"/>
+          <rect x="21" y="36" width="22" height="16" fill="#ffffff"/>
+          <text x="32" y="47" text-anchor="middle" font-size="7.5" font-weight="800" fill="#1f1610">SOUTH</text>
+        </svg>`;
+      }
+      if (item.id === 309 || item.cup === 'nova-water' || item.cup === 'bottle') {
+        return `<svg viewBox="0 0 64 76" width="60" height="72">
+          <rect x="26" y="8" width="12" height="6" rx="1.5" fill="#0284c7"/>
+          <path d="M25 14 L39 14 L43 24 L43 68 C43 70 21 70 21 68 L21 24 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+          <rect x="22" y="36" width="20" height="15" fill="#0284c7"/>
+          <text x="32" y="46" text-anchor="middle" font-size="7.5" font-weight="800" fill="#ffffff">NOVA</text>
+        </svg>`;
+      }
+      if (item.cup === 'mojito' || item.cup === 'mojito-clean') {
+        const c = (item.layers && item.layers[0]) || '#e11d48';
+        return `<svg viewBox="0 0 64 76" width="60" height="72">
+          <path d="M16 18 L48 18 L43 68 L21 68 Z" fill="${c}" fill-opacity="0.85" stroke="#1f1610" stroke-width="2"/>
+          <rect x="23" y="28" width="8" height="8" rx="1.5" fill="#ffffff" fill-opacity="0.65"/>
+          <rect x="33" y="34" width="8" height="8" rx="1.5" fill="#ffffff" fill-opacity="0.65"/>
+          <ellipse cx="28" cy="48" rx="6" ry="3.5" transform="rotate(-25 28 48)" fill="#16a34a"/>
+          <ellipse cx="36" cy="52" rx="6" ry="3.5" transform="rotate(20 36 52)" fill="#15803d"/>
+          <line x1="38" y1="8" x2="33" y2="62" stroke="#1f1610" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>`;
+      }
+      const topC = (item.layers && item.layers[0]) || '#f3e6d2';
+      const botC = (item.layers && item.layers[item.layers.length - 1]) || '#6b3a22';
+      return `<svg viewBox="0 0 64 76" width="60" height="72">
+        <path d="M16 18 L48 18 L43 68 L21 68 Z" fill="${topC}" stroke="#1f1610" stroke-width="2"/>
+        <path d="M19 42 L45 42 L43 68 L21 68 Z" fill="${botC}"/>
+        <rect x="24" y="25" width="7" height="7" rx="1.5" fill="#ffffff" fill-opacity="0.7"/>
+        <rect x="33" y="29" width="7" height="7" rx="1.5" fill="#ffffff" fill-opacity="0.7"/>
+        <line x1="37" y1="8" x2="32" y2="60" stroke="#1f1610" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>`;
+    }
+
+    function chunk(arr, size) {
+      const out = [];
+      for (let i = 0; i < arr.length; i += size) out.push(arr.slice(i, i + size));
+      return out;
+    }
+
+    function buildSlides() {
+      const list = [];
+      const imgVer = (beansData.settings && beansData.settings.imageVersion) || 1;
+      const activeBeans = (beansData.beans || []).filter(b => b.active);
+
+      if (beansData.baristas_pick && beansData.baristas_pick.enabled && activeBeans.length) {
+        const picked = activeBeans.find(b => b.id === beansData.baristas_pick.bean_id) || activeBeans[0];
+        list.push({ type: 'pick', tab: 'beans', bean: picked, pick: beansData.baristas_pick, imgVer, sec: 8 });
+      }
+      activeBeans.forEach(b => {
+        list.push({ type: 'bean', tab: 'beans', bean: b, imgVer, sec: beansData.settings.slideSeconds || 7 });
+      });
+
+      ['hot', 'cold', 'refreshers'].forEach(cat => {
+        const items = (menuData.items || []).filter(i => i.cat === cat);
+        chunk(items, 6).forEach(group => {
+          list.push({ type: 'drinks', tab: cat, items: group, sec: beansData.settings.menuSlideSeconds || 14 });
+        });
+      });
+
+      const sweets = (menuData.items || []).filter(i => i.cat === 'sweets');
+      chunk(sweets, 6).forEach(group => {
+        list.push({ type: 'sweets', tab: 'sweets', items: group, imgVer, sec: beansData.settings.menuSlideSeconds || 14 });
+      });
+
+      list.push({ type: 'addons', tab: 'extras', addons: menuData.addons || [], sec: beansData.settings.addonsSeconds || 12 });
+
+      if (beansData.instagram_url) {
+        list.push({
+          type: 'instagram',
+          tab: 'extras',
+          handle: beansData.instagram_handle || '@southcoffee.kw',
+          url: beansData.instagram_url,
+          sec: 10
+        });
+      }
+
+      slides = list;
+    }
+
+    function render() {
+      if (!slides.length) return;
+      const s = slides[currentIdx];
+      const stage = document.getElementById('stage');
+
+      document.getElementById('tabs').innerHTML = (menuData.tabs || []).map(t =>
+        `<button class="tab-btn ${t.id === s.tab ? 'active' : ''}" onclick="jumpToTab('${t.id}')">${t.en} • <span class="ar">${t.ar}</span></button>`
+      ).join('');
+
+      document.getElementById('dots').innerHTML = slides.map((_, i) =>
+        `<div class="dot ${i === currentIdx ? 'active' : ''}"></div>`
+      ).join('');
+
+      if (s.type === 'bean' || s.type === 'pick') {
+        const b = s.bean;
+        const typeObj = (beansData.types && beansData.types[b.type]) || { en: b.type, ar: '', color: b.accent };
+        document.documentElement.style.setProperty('--accent', b.accent || '#ea580c');
+        document.documentElement.style.setProperty('--tint', b.tint || '#fff7ed');
+        const notesEn = (b.notes || []).map(n => n.en).join(' • ');
+        const notesAr = (b.notes || []).map(n => n.ar).join(' • ');
+        stage.innerHTML = `
+          <div class="bean-grid">
+            <div class="art-box">
+              <img src="${b.image}?v=${s.imgVer}" alt="${b.name.en}" onerror="this.outerHTML='<div style=padding:24px;text-align:center><strong>${b.roaster.en}</strong><h2>${b.name.en}</h2></div>'">
+            </div>
+            <div class="details">
+              <div class="badges">
+                ${s.type === 'pick' ? `<span class="pill">★ ${s.pick.title.en}</span><span class="pill-soft ar">★ ${s.pick.title.ar}</span>` : ''}
+                <span class="pill" style="background:${typeObj.color}">${typeObj.en} • <span class="ar">${typeObj.ar}</span></span>
+                ${b.status ? `<span class="pill-soft">${b.status.en} • <span class="ar">${b.status.ar}</span></span>` : ''}
+              </div>
+              <div class="title-block">
+                <div style="font-weight:800;color:var(--accent);text-transform:uppercase">${b.roaster.en} • <span class="ar">${b.roaster.ar}</span></div>
+                <h1>${b.origin ? b.origin.en + ' — ' : ''}${b.name.en}</h1>
+                <h2 class="ar">${b.origin ? b.origin.ar + ' — ' : ''}${b.name.ar}</h2>
+              </div>
+              ${s.type === 'pick' && s.pick.note ? `
+                <div class="info-card" style="background:var(--tint)">
+                  <div class="value-en" style="font-size:1rem">${s.pick.note.en}</div>
+                  <div class="value-ar ar" style="font-size:1rem">${s.pick.note.ar}</div>
+                </div>` : ''}
+              <div class="info-card">
+                <div class="label-row"><span>Brew Method</span><span class="ar">طريقة التحضير</span></div>
+                <div class="value-en">${b.role.en}${b.grinder ? ' (Grinder ' + b.grinder + ')' : ''}</div>
+                <div class="value-ar ar">${b.role.ar}</div>
+              </div>
+              <div class="info-card">
+                <div class="label-row"><span>Tasting Notes</span><span class="ar">الإيحاءات</span></div>
+                <div class="value-en">${notesEn}</div>
+                <div class="value-ar ar">${notesAr}</div>
+              </div>
+            </div>
+          </div>`;
+      } else if (s.type === 'drinks') {
+        document.documentElement.style.setProperty('--accent', '#ea580c');
+        stage.innerHTML = `<div class="cards-grid">${s.items.map(item => `
+          <div class="drink-card">
+            <div class="drink-top">
+              <div class="cup-slot">${renderVesselSVG(item)}</div>
+              <div>
+                <div class="drink-title">${item.en}</div>
+                <div class="drink-ar ar">${item.ar}</div>
+                <div class="price-tag">${item.price.toFixed(3)} KD</div>
+              </div>
+            </div>
+            <div>
+              <div class="drink-desc">${item.desc}</div>
+              <div class="drink-desc-ar ar">${item.descAr}</div>
+            </div>
+          </div>`).join('')}</div>`;
+      } else if (s.type === 'sweets') {
+        document.documentElement.style.setProperty('--accent', '#d97706');
+        stage.innerHTML = `<div class="sweets-grid">${s.items.map(item => `
+          <div class="sweet-row">
+            <div class="sweet-photo">
+              <img src="images/sweets/${item.id}.jpg?v=${s.imgVer}" alt="${item.en}" onerror="this.outerHTML='<span>Photo soon<br>${item.icon || '🥐'}</span>'">
+            </div>
+            <div>
+              <div class="drink-title">${item.en} • <span class="drink-ar ar">${item.ar}</span></div>
+              <div class="price-tag">${item.price.toFixed(3)} KD</div>
+              <div class="drink-desc" style="margin-top:4px">${item.desc}</div>
+              <div class="drink-desc-ar ar">${item.descAr}</div>
+            </div>
+          </div>`).join('')}</div>`;
+      } else if (s.type === 'addons') {
+        document.documentElement.style.setProperty('--accent', '#0d9488');
+        stage.innerHTML = `<div class="addons-grid">${s.addons.map(a => `
+          <div class="addon-box">
+            <div style="display:flex;justify-content:space-between;font-weight:800;font-size:1.1rem;margin-bottom:10px;color:var(--accent)">
+              <span>${a.title.en}</span><span class="ar">${a.title.ar}</span>
+            </div>
+            ${a.options.map(o => `
+              <div class="addon-line">
+                <span>${o.en} • <span class="ar">${o.ar}</span></span>
+                <span>${o.price === 0 ? 'Free' : '+' + o.price.toFixed(3) + ' KD'}</span>
+              </div>`).join('')}
+          </div>`).join('')}</div>`;
+      } else if (s.type === 'instagram') {
+        document.documentElement.style.setProperty('--accent', '#e11d48');
+        const qr = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(s.url)}`;
+        stage.innerHTML = `
+          <div class="ig-card">
+            <div class="details">
+              <div class="badges"><span class="pill">Follow SOUTH</span><span class="pill-soft ar">تابعنا على إنستغرام</span></div>
+              <div class="title-block"><h1>${s.handle}</h1><h2 class="ar">أحدث المحاصيل والوصفات اليومية</h2></div>
+              <div class="info-card">
+                <div class="value-en">Scan to explore new Abla Roastery drops & V60 releases at Al Khiran.</div>
+                <div class="value-ar ar">امسح الباركود لمتابعة أحدث محاصيل محمصة عبلة والفلتر في فرع الخيران.</div>
+              </div>
+            </div>
+            <div class="ig-qr"><img src="${qr}" alt="Instagram QR"></div>
+          </div>`;
+      }
+
+      scheduleNext(s.sec);
+    }
+
+    function scheduleNext(seconds) {
+      if (timer) clearTimeout(timer);
+      const wait = Date.now() < pauseUntil ? 30000 : (seconds || 7) * 1000;
+      timer = setTimeout(() => {
+        currentIdx = (currentIdx + 1) % slides.length;
+        render();
+      }, wait);
+    }
+
+    function jumpToTab(tabId) {
+      const idx = slides.findIndex(s => s.tab === tabId);
+      if (idx !== -1) {
+        pauseUntil = Date.now() + 30000;
+        currentIdx = idx;
+        render();
+      }
+    }
+
+    let touchX = 0;
+    document.addEventListener('touchstart', e => { touchX = e.changedTouches[0].screenX; });
+    document.addEventListener('touchend', e => {
+      const diff = e.changedTouches[0].screenX - touchX;
+      if (Math.abs(diff) > 50) {
+        pauseUntil = Date.now() + 30000;
+        currentIdx = diff < 0 ? (currentIdx + 1) % slides.length : (currentIdx - 1 + slides.length) % slides.length;
+        render();
+      }
+    });
+
+    async function init() {
+      const [bRes, mRes] = await Promise.all([
+        fetch(`beans.json?t=${Date.now()}`),
+        fetch(`menu.json?t=${Date.now()}`)
+      ]);
+      beansData = await bRes.json();
+      menuData = await mRes.json();
+      buildSlides();
+      render();
+      setInterval(async () => {
+        const [nb, nm] = await Promise.all([
+          fetch(`beans.json?t=${Date.now()}`).then(r => r.json()),
+          fetch(`menu.json?t=${Date.now()}`).then(r => r.json())
+        ]);
+        beansData = nb;
+        menuData = nm;
+        buildSlides();
+      }, ((beansData.settings && beansData.settings.pollMinutes) || 2) * 60000);
+    }
+    init();
+  </script>
+</body>
+</html>
