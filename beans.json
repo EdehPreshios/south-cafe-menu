@@ -1,0 +1,152 @@
+{
+  "version": 2,
+  "cafe_name": "SOUTH Specialty Coffee",
+  "instagram_handle": "@southcoffee.kw",
+  "instagram_url": "https://www.instagram.com/southcoffee.kw/",
+  "settings": {
+    "slideSeconds": 7,
+    "menuSlideSeconds": 14,
+    "soonSeconds": 9,
+    "addonsSeconds": 12,
+    "pollMinutes": 2,
+    "showPrices": true,
+    "showComingSoon": true,
+    "imageVersion": 1
+  },
+  "baristas_pick": {
+    "enabled": true,
+    "bean_id": "faisal-younis",
+    "title": { "en": "Barista’s Pick", "ar": "ترشيح الباريستا" },
+    "note": {
+      "en": "Dialled in for Al Khiran guests—ask for hot espresso or iced pour-over.",
+      "ar": "مضبوط لذائقة زباين الخيران—اطلبه إسبريسو حار أو V60 بارد."
+    }
+  },
+  "types": {
+    "milk-espresso":   { "en": "ESPRESSO & MILK",  "ar": "إسبريسو وحليب",  "color": "#b45f2a" },
+    "fruity-espresso": { "en": "FRUITY ESPRESSO",  "ar": "إسبريسو فروتي",   "color": "#ea580c" },
+    "v60":             { "en": "V60 POUR-OVER",    "ar": "فلتر V60",        "color": "#0d9488" }
+  },
+  "beans": [
+    {
+      "id": "faisal-younis",
+      "active": true,
+      "roaster": { "en": "Abla Roastery", "ar": "محمصة عبلة" },
+      "origin":  { "en": "Ethiopia", "ar": "إثيوبيا" },
+      "name":    { "en": "Faisal Younis", "ar": "فيصل يونس" },
+      "type": "fruity-espresso",
+      "role":   { "en": "Fruity Espresso", "ar": "إسبريسو فروتي" },
+      "grinder": 1,
+      "status": { "en": "#1 Best Seller • Last 2 Bags", "ar": "الأكثر مبيعاً • آخر كيسين", "kind": "hot" },
+      "accent": "#ea580c",
+      "tint": "#fff7ed",
+      "palette": ["#ea580c", "#f59e0b", "#f9a8d4", "#fde68a", "#7c2d12"],
+      "notes": [
+        { "en": "Berries", "ar": "توت" },
+        { "en": "Stone Fruit", "ar": "فاكهة نواة" },
+        { "en": "Bright & Floral", "ar": "حيوية وزهرية" }
+      ],
+      "image": "images/beans/faisal-younis.jpg"
+    },
+    {
+      "id": "adham",
+      "active": true,
+      "roaster": { "en": "Black Knight", "ar": "بلاك نايت" },
+      "origin":  null,
+      "name":    { "en": "Adham", "ar": "أدهم" },
+      "type": "milk-espresso",
+      "role":   { "en": "Milk Drinks & Classic Espresso", "ar": "المشروبات بالحليب والإسبريسو الكلاسيكي" },
+      "grinder": 2,
+      "status": { "en": "Best for Spanish Latte & Flat White", "ar": "مثالي للسبانش لاتيه والفلات وايت", "kind": "info" },
+      "accent": "#b45309",
+      "tint": "#fefce8",
+      "palette": ["#92400e", "#d97706", "#c58a4e", "#e7c9a0", "#5b2a12"],
+      "notes": [
+        { "en": "Rich Chocolate", "ar": "شوكولاتة غنية" },
+        { "en": "Roasted Nuts", "ar": "مكسرات محمصة" },
+        { "en": "Smooth Body", "ar": "قوام ناعم" }
+      ],
+      "image": "images/beans/adham.jpg"
+    },
+    {
+      "id": "nardos",
+      "active": true,
+      "roaster": { "en": "Black Knight", "ar": "بلاك نايت" },
+      "origin":  { "en": "Ethiopia", "ar": "إثيوبيا" },
+      "name":    { "en": "Nardos", "ar": "ناردوس" },
+      "type": "v60",
+      "role":   { "en": "V60 Pour-Over", "ar": "فلتر V60" },
+      "grinder": null,
+      "status": { "en": "Limited Stock • Last 2 Bags", "ar": "كمية محدودة • آخر كيسين", "kind": "low" },
+      "accent": "#e11d48",
+      "tint": "#fff1f2",
+      "palette": ["#e11d48", "#fb7185", "#fb923c", "#fde047", "#9f1239"],
+      "notes": [
+        { "en": "Vibrant Berry", "ar": "توت حيوي" },
+        { "en": "Sweet Citrus", "ar": "حمضيات حلوة" },
+        { "en": "Juicy Finish", "ar": "ختام عصيري" }
+      ],
+      "image": "images/beans/nardos.jpg"
+    },
+    {
+      "id": "chelechele",
+      "active": true,
+      "roaster": { "en": "Black Knight", "ar": "بلاك نايت" },
+      "origin":  { "en": "Ethiopia", "ar": "إثيوبيا" },
+      "name":    { "en": "Chelechele", "ar": "شلشلي" },
+      "type": "v60",
+      "role":   { "en": "V60 Pour-Over Only", "ar": "فلتر V60 فقط" },
+      "grinder": null,
+      "status": null,
+      "accent": "#0d9488",
+      "tint": "#f0fdfa",
+      "palette": ["#0d9488", "#2dd4bf", "#fcd34d", "#fbcfe8", "#fef3c7"],
+      "notes": [
+        { "en": "Jasmine", "ar": "ياسمين" },
+        { "en": "Peach", "ar": "خوخ" },
+        { "en": "Light & Crisp", "ar": "خفيف ومنعش" }
+      ],
+      "image": "images/beans/chelechele.jpg"
+    },
+    {
+      "id": "brazil-sao-paulo",
+      "active": false,
+      "roaster": { "en": "Abla Roastery", "ar": "محمصة عبلة" },
+      "origin":  { "en": "Brazil", "ar": "البرازيل" },
+      "name":    { "en": "São Paulo", "ar": "ساو باولو" },
+      "type": "milk-espresso",
+      "role":   { "en": "Next month: new Milk Drinks & Classic Espresso bean", "ar": "الشهر الياي: محصول جديد للحليب والإسبريسو الكلاسيكي" },
+      "grinder": 2,
+      "status": { "en": "Coming Next Month", "ar": "قريباً الشهر الياي", "kind": "soon" },
+      "accent": "#2563eb",
+      "tint": "#eff6ff",
+      "palette": ["#2563eb", "#f59e0b", "#d6a86a", "#fde8c8", "#1d4ed8"],
+      "notes": [
+        { "en": "Caramel", "ar": "كراميل" },
+        { "en": "Toasted Cashew", "ar": "كاجو محمص" },
+        { "en": "Low Acidity", "ar": "حموضة منخفضة" }
+      ],
+      "image": "images/beans/brazil-sao-paulo.jpg"
+    },
+    {
+      "id": "colombia-watermelon",
+      "active": false,
+      "roaster": { "en": "Abla Roastery", "ar": "محمصة عبلة" },
+      "origin":  { "en": "Colombia", "ar": "كولومبيا" },
+      "name":    { "en": "Watermelon", "ar": "واترميلون" },
+      "type": "v60",
+      "role":   { "en": "New seasonal V60 lot", "ar": "محصول موسمي جديد للفلتر" },
+      "grinder": null,
+      "status": { "en": "New Seasonal Lot", "ar": "محصول موسمي جديد", "kind": "soon" },
+      "accent": "#db2777",
+      "tint": "#fdf2f8",
+      "palette": ["#db2777", "#fb7185", "#22c55e", "#facc15", "#fda4af"],
+      "notes": [
+        { "en": "Fresh Watermelon", "ar": "بطيخ طازج" },
+        { "en": "Tropical Candy", "ar": "حلوى استوائية" },
+        { "en": "Sweet", "ar": "حلو" }
+      ],
+      "image": "images/beans/colombia-watermelon.jpg"
+    }
+  ]
+}
